@@ -1,11 +1,13 @@
 package com.example.learningcompose
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.learningcompose.message.MessageDTO
 import com.example.learningcompose.message.repository.MessageRepository
+import com.example.learningcompose.timedisplay.TimeZones
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +28,9 @@ class MainViewModel @Inject constructor(private val _messageRepository: MessageR
     val messages: StateFlow<List<MessageDTO>> = _messagesState.asStateFlow();
 
     val isLoading = mutableStateOf(true)
+
+    private val _timeZoneState: MutableStateFlow<TimeZones> = MutableStateFlow(TimeZones.AMERICA_CHICAGO)
+    val timeZone: StateFlow<TimeZones> = _timeZoneState.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -54,5 +59,9 @@ class MainViewModel @Inject constructor(private val _messageRepository: MessageR
             _messageRepository.deleteMessage(msg)
         }
         updateState()
+    }
+
+    fun setTimeZone(timeZone: TimeZones) {
+        _timeZoneState.value = timeZone
     }
 }

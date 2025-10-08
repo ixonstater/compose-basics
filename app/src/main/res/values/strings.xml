@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Learning Compose</string>
+    <string name="getTimeDetails">Get Time Details</string>
 </resources>
