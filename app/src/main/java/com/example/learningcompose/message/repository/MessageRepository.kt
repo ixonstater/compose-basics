@@ -1,6 +1,6 @@
 package com.example.learningcompose.message.repository
 
-import com.example.learningcompose.MessageDTO
+import com.example.learningcompose.message.MessageDTO
 import com.example.learningcompose.message.dao.MessageDao
 import com.example.learningcompose.message.entities.Message
 import java.util.stream.Collectors

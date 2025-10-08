@@ -1,4 +1,4 @@
-package com.example.learningcompose
+package com.example.learningcompose.message
 
 import java.util.UUID
 
