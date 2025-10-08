@@ -1,5 +1,6 @@
 package com.example.learningcompose
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -49,6 +50,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -90,6 +92,7 @@ fun AppScaffoldContent(
 ) {
     val messages by mainViewModel.messages.collectAsState()
     val timeZone by mainViewModel.timeZone.collectAsState()
+    val context = LocalContext.current
 
     Box(
         modifier = Modifier
@@ -106,7 +109,7 @@ fun AppScaffoldContent(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Spacer(Modifier.height(25.dp))
-                TimeDisplay(timeZone) { mainViewModel.setTimeZone(it) }
+                TimeDisplay(timeZone, { mainViewModel.setTimeZone(it) }, {mainViewModel.getTimeAndShowToast(context = context)})
                 HorizontalDivider(thickness = 2.dp, modifier = Modifier.fillMaxWidth(0.9f))
                 if (showDialog.value) {
                     AddMessageDialog(
@@ -127,11 +130,11 @@ fun AppScaffoldContent(
 @Preview
 @Composable
 fun PreviewTimeDisplay() {
-    TimeDisplay(TimeZones.AMERICA_CHICAGO) {}
+    TimeDisplay(TimeZones.AMERICA_CHICAGO, {}) {}
 }
 
 @Composable
-fun TimeDisplay(timeZone: TimeZones, setTimeZone: (TimeZones) -> Unit) {
+fun TimeDisplay(timeZone: TimeZones, setTimeZone: (TimeZones) -> Unit, getTime: () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     val timeZonesList = TimeZones.entries;
 
@@ -141,7 +144,7 @@ fun TimeDisplay(timeZone: TimeZones, setTimeZone: (TimeZones) -> Unit) {
             onClick = { expanded = true }) {
             Text(timeZone.zoneName)
         }
-        Button(onClick = {}) {
+        Button(onClick = {getTime()}) {
             Text(stringResource(id = R.string.getTimeDetails))
         }
 

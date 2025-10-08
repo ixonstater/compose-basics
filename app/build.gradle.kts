@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+    id ("kotlinx-serialization")
 }
 
 android {
@@ -76,4 +77,13 @@ dependencies {
 
     // View model
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
+
+    // Http library
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("io.ktor:ktor-client-android:2.3.6")
+    implementation("io.ktor:ktor-client-content-negotiation:2.3.6")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.6")
+
+    // Json library
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
 }

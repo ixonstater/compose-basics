@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.learningcompose.message.dao.MessageDao
 import com.example.learningcompose.message.entities.Message
+import com.example.learningcompose.timedisplay.TimeDataClient
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,6 +30,10 @@ class AppDatabaseModule {
     @Singleton
     @Provides
     fun provideMessageDao(db: AppDatabase) = db.messageDao()
+
+    @Singleton
+    @Provides
+    fun provideTimeDataClient() = TimeDataClient()
 }
 
 

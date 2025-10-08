@@ -1,17 +1,16 @@
 package com.example.learningcompose
 
-import androidx.compose.runtime.MutableState
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.learningcompose.message.MessageDTO
 import com.example.learningcompose.message.repository.MessageRepository
+import com.example.learningcompose.timedisplay.TimeDataClient
 import com.example.learningcompose.timedisplay.TimeZones
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,15 +20,17 @@ import java.util.UUID
 import javax.inject.Inject
 
 @HiltViewModel
-class MainViewModel @Inject constructor(private val _messageRepository: MessageRepository) :
-    ViewModel() {
+class MainViewModel @Inject constructor(
+    private val _messageRepository: MessageRepository, private val _timeDataClient: TimeDataClient
+) : ViewModel() {
     private val _messagesContainer: TreeMap<UUID, MessageDTO> = TreeMap()
     private val _messagesState: MutableStateFlow<List<MessageDTO>> = MutableStateFlow(listOf())
     val messages: StateFlow<List<MessageDTO>> = _messagesState.asStateFlow();
 
     val isLoading = mutableStateOf(true)
 
-    private val _timeZoneState: MutableStateFlow<TimeZones> = MutableStateFlow(TimeZones.AMERICA_CHICAGO)
+    private val _timeZoneState: MutableStateFlow<TimeZones> =
+        MutableStateFlow(TimeZones.AMERICA_CHICAGO)
     val timeZone: StateFlow<TimeZones> = _timeZoneState.asStateFlow()
 
     init {
@@ -63,5 +64,12 @@ class MainViewModel @Inject constructor(private val _messageRepository: MessageR
 
     fun setTimeZone(timeZone: TimeZones) {
         _timeZoneState.value = timeZone
+    }
+
+    fun getTimeAndShowToast(context: Context) {
+        viewModelScope.launch {
+            val timeData = _timeDataClient.getTimeDataJson(timeZone.value)
+            Toast.makeText(context, "Got time: ${timeData.datetime}", Toast.LENGTH_LONG).show()
+        }
     }
 }
